@@ -5,7 +5,6 @@ import type { TableProps } from 'antd';
 import { DeleteOutlined, PlusOutlined } from '@ant-design/icons';
 import { getErrorMessage } from '../api/client';
 import {
-  DEFAULT_INGREDIENT_ICON,
   createStockIn,
   getStockIn,
   listIngredients,
@@ -82,7 +81,7 @@ function StockInLineFields({
           placeholder="Nguyên liệu"
           showSearch={{ optionFilterProp: 'label' }}
           onChange={onPick}
-          options={ingredients?.map((i) => ({ value: i.id, label: `${i.category?.icon ?? DEFAULT_INGREDIENT_ICON} ${i.name} (${i.unit})` }))}
+          options={ingredients?.map((i) => ({ value: i.id, label: `${i.name} (${i.unit})` }))}
         />
       </Form.Item>
       <Form.Item name={[name, 'purchaseUnitId']} style={{ width: 170 }}>
@@ -217,7 +216,7 @@ export default function StockInPage() {
   ];
 
   const itemColumns: TableProps<StockInItem>['columns'] = [
-    { title: 'Nguyên liệu', render: (_, i) => `${i.ingredient.category?.icon ?? DEFAULT_INGREDIENT_ICON} ${i.ingredient.name}` },
+    { title: 'Nguyên liệu', render: (_, i) => `${i.ingredient.name}` },
     {
       title: 'Số lượng',
       align: 'right',
@@ -320,7 +319,7 @@ export default function StockInPage() {
           >
             {(fields, { add, remove }, { errors }) => (
               <>
-                <Flex gap={8} wrap aria-hidden="true" style={{ fontSize: 12, color: colors.muted, marginBottom: 4 }}>
+                <Flex className="line-head" gap={8} wrap aria-hidden="true" style={{ fontSize: 12, color: colors.muted, marginBottom: 4 }}>
                   <span style={{ flex: 2, minWidth: 200 }}>Nguyên liệu</span>
                   <span style={{ width: 170 }}>Quy cách</span>
                   <span style={{ width: 110 }}>Số lượng</span>
@@ -370,7 +369,7 @@ export default function StockInPage() {
               <Descriptions.Item label="Ghi chú">{detail.note ?? '—'}</Descriptions.Item>
               <Descriptions.Item label="Tổng tiền">{fmtMoney(detail.total)}</Descriptions.Item>
             </Descriptions>
-            <Table<StockInItem> rowKey="id" size="small" pagination={false} columns={itemColumns} dataSource={detail.items} />
+            <Table<StockInItem> scroll={{ x: 'max-content' }} rowKey="id" size="small" pagination={false} columns={itemColumns} dataSource={detail.items} />
           </>
         )}
       </Drawer>

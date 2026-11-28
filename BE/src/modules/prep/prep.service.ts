@@ -12,7 +12,7 @@ const Decimal = Prisma.Decimal;
 
 const creator = { select: { id: true, fullName: true } } as const;
 const listInclude = {
-  prepared: { select: { id: true, name: true, unit: true, category: { select: { icon: true } } } },
+  prepared: { select: { id: true, name: true, unit: true } },
   createdBy: creator,
   lot: { select: { id: true, unitCost: true, remainingQty: true } },
 } satisfies Prisma.PrepBatchInclude;

@@ -6,15 +6,11 @@ import type { Paged } from './customers';
 export interface IngredientCategory {
   id: number;
   name: string;
-  icon: string; // emoji
   ingredientCount?: number;
 }
 
-export type IngredientCategoryRef = Pick<IngredientCategory, 'id' | 'name' | 'icon'>;
-export type IngredientCategoryInput = Pick<IngredientCategory, 'name' | 'icon'>;
-
-/** Icon mặc định khi nguyên liệu chưa phân loại. */
-export const DEFAULT_INGREDIENT_ICON = '📦';
+export type IngredientCategoryRef = Pick<IngredientCategory, 'id' | 'name'>;
+export type IngredientCategoryInput = Pick<IngredientCategory, 'name'>;
 
 export const listIngredientCategories = () =>
   api.get<IngredientCategory[]>('/ingredient-categories').then((r) => r.data);
@@ -319,7 +315,6 @@ interface IngredientRef {
   name: string;
   unit: string;
   type?: IngredientType;
-  category: { icon: string } | null;
 }
 
 export interface StockIn {

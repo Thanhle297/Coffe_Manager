@@ -108,9 +108,9 @@ export default function PrepRecipeModal({ open, ing, onClose, onSaved }: Props) 
             <Form.Item label="Tên bán thành phẩm" name="name" rules={[{ required: true, whitespace: true, message: 'Vui lòng nhập tên' }]}>
               <Input maxLength={100} placeholder="Ví dụ: Cốt cà phê, Trân châu nấu" />
             </Form.Item>
-            <Flex gap={12}>
-              <Form.Item label="Loại" name="categoryId" style={{ flex: 1 }}>
-                <Select allowClear placeholder="Chưa phân loại" options={categories?.map((c) => ({ value: c.id, label: `${c.icon} ${c.name}` }))} />
+            <Flex gap={12} wrap>
+              <Form.Item label="Loại" name="categoryId" style={{ flex: 1, minWidth: 180 }}>
+                <Select allowClear placeholder="Chưa phân loại" options={categories?.map((c) => ({ value: c.id, label: c.name }))} />
               </Form.Item>
               <Form.Item label="Đơn vị tính" name="unit" rules={[{ required: true, message: 'Chọn đơn vị' }]} style={{ width: 140 }}>
                 <Select showSearch placeholder="Đơn vị" options={UNIT_OPTIONS} />
@@ -129,8 +129,8 @@ export default function PrepRecipeModal({ open, ing, onClose, onSaved }: Props) 
           {(fields, { add, remove }) => (
             <>
               {fields.map((f) => (
-                <Flex key={f.key} gap={8} align="baseline" style={{ marginTop: 8 }}>
-                  <Form.Item name={[f.name, 'ingredientId']} rules={[{ required: true, message: 'Chọn nguyên liệu' }]} style={{ flex: 1, marginBottom: 0 }}>
+                <Flex key={f.key} gap={8} align="baseline" wrap style={{ marginTop: 8 }}>
+                  <Form.Item name={[f.name, 'ingredientId']} rules={[{ required: true, message: 'Chọn nguyên liệu' }]} style={{ flex: 1, minWidth: 180, marginBottom: 0 }}>
                     <Select
                       showSearch={{ optionFilterProp: 'label' }}
                       placeholder="Chọn nguyên liệu thô"

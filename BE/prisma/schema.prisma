@@ -134,7 +134,6 @@ enum LotSource {
 model IngredientCategory {
   id          Int          @id @default(autoincrement())
   name        String       @unique
-  icon        String
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
   ingredients Ingredient[]

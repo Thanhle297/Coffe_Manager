@@ -23,7 +23,6 @@ import { getErrorMessage } from '../api/client';
 import {
   createPurchaseUnit,
   deletePurchaseUnit,
-  DEFAULT_INGREDIENT_ICON,
   getIngredient,
   getPrepRecipe,
   ingredientTypeLabel,
@@ -84,7 +83,6 @@ export default function IngredientDrawer({ ingredientId, isManager, onClose }: P
       title={
         ing && (
           <span>
-            <span style={{ marginInlineEnd: 8 }}>{ing.category?.icon ?? DEFAULT_INGREDIENT_ICON}</span>
             {ing.name}
             {ing.type === 'PREPARED' && (
               <Tag color="purple" style={{ marginInlineStart: 8 }}>
@@ -112,9 +110,9 @@ function withPacks(qty: number, ing: Ingredient) {
 
 function InfoTab({ ing }: { ing: Ingredient }) {
   return (
-    <Descriptions column={2} bordered size="small">
+    <Descriptions column={{ xs: 1, md: 2 }} bordered size="small">
       <Descriptions.Item label="Kiểu">{ingredientTypeLabel[ing.type]}</Descriptions.Item>
-      <Descriptions.Item label="Loại">{ing.category ? `${ing.category.icon} ${ing.category.name}` : '—'}</Descriptions.Item>
+      <Descriptions.Item label="Loại">{ing.category ? ing.category.name : '—'}</Descriptions.Item>
       <Descriptions.Item label="Đơn vị gốc">{ing.unit}</Descriptions.Item>
       <Descriptions.Item label="Trạng thái">{ing.isActive ? 'Đang sử dụng' : 'Đã ẩn'}</Descriptions.Item>
       <Descriptions.Item label="Tồn sổ sách">{withPacks(ing.quantity, ing)}</Descriptions.Item>
@@ -183,6 +181,7 @@ function UnitsTab({ ing, isManager }: { ing: Ingredient; isManager: boolean }) {
         </Form>
       )}
       <Table<PurchaseUnit>
+        scroll={{ x: 'max-content' }}
         rowKey="id"
         size="small"
         loading={isLoading}
@@ -309,6 +308,7 @@ function RecipeTab({ ing, isManager }: { ing: Ingredient; isManager: boolean }) 
         {isManager && <Button onClick={() => setEditing(true)}>Sửa định mức</Button>}
       </Flex>
       <Table
+        scroll={{ x: 'max-content' }}
         rowKey="ingredientId"
         size="small"
         loading={isLoading}
@@ -330,6 +330,7 @@ function LotsTab({ ing }: { ing: Ingredient }) {
   const { data, isLoading } = useQuery({ queryKey: ['ingredients', 'lots', ing.id], queryFn: () => listLots(ing.id) });
   return (
     <Table<StockLot>
+      scroll={{ x: 'max-content' }}
       rowKey="id"
       size="small"
       loading={isLoading}
@@ -416,6 +417,7 @@ function MovementsTab({ ing }: { ing: Ingredient }) {
         />
       </Flex>
       <Table<Movement>
+        scroll={{ x: 'max-content' }}
         rowKey={(m) => `${m.kind}-${m.code}-${m.at}`}
         size="small"
         loading={isLoading}

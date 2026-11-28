@@ -16,7 +16,7 @@ const detailInclude = {
   createdBy: creator,
   stockOut: { select: { id: true, code: true } },
   items: {
-    include: { ingredient: { select: { id: true, name: true, unit: true, category: { select: { icon: true } } } } },
+    include: { ingredient: { select: { id: true, name: true, unit: true } } },
     orderBy: { id: 'asc' },
   },
 } satisfies Prisma.StockCountInclude;

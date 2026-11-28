@@ -19,13 +19,13 @@ async function seedLoyalty() {
 }
 
 const DEFAULT_CATEGORIES = [
-  { name: 'Cà phê', icon: '☕' },
-  { name: 'Trà', icon: '🍵' },
-  { name: 'Sữa', icon: '🥛' },
-  { name: 'Đường, siro', icon: '🍯' },
-  { name: 'Trái cây', icon: '🍓' },
-  { name: 'Topping', icon: '🧋' },
-  { name: 'Bao bì', icon: '🥤' },
+  { name: 'Cà phê' },
+  { name: 'Trà' },
+  { name: 'Sữa' },
+  { name: 'Đường, siro' },
+  { name: 'Trái cây' },
+  { name: 'Topping' },
+  { name: 'Bao bì' },
 ];
 
 const DEFAULT_INGREDIENTS = [

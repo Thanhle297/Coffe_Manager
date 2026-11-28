@@ -21,7 +21,6 @@ import { PlusOutlined } from '@ant-design/icons';
 import { getErrorMessage } from '../api/client';
 import {
   createIngredient,
-  DEFAULT_INGREDIENT_ICON,
   deleteIngredient,
   listIngredientCategories,
   listIngredients,
@@ -88,7 +87,7 @@ export default function IngredientsPage() {
     queryFn: () => listIngredients({ q: q || undefined, isActive, categoryId, type, page, pageSize: PAGE_SIZE }),
   });
   const { data: categories } = useQuery({ queryKey: ['ingredient-categories'], queryFn: listIngredientCategories });
-  const categoryOptions = categories?.map((c) => ({ value: c.id, label: `${c.icon} ${c.name}` }));
+  const categoryOptions = categories?.map((c) => ({ value: c.id, label: c.name }));
 
   const refresh = () => queryClient.invalidateQueries({ queryKey: ['ingredients'] });
   const onError = (e: unknown) => message.error(getErrorMessage(e));
@@ -142,9 +141,6 @@ export default function IngredientsPage() {
       title: 'Nguyên liệu',
       render: (_, i) => (
         <span>
-          <span style={{ fontSize: 18, marginInlineEnd: 8 }} title={i.category?.name ?? 'Chưa phân loại'}>
-            {i.category?.icon ?? DEFAULT_INGREDIENT_ICON}
-          </span>
           <Typography.Link strong onClick={() => setViewing(i.id)}>
             {i.name}
           </Typography.Link>
@@ -251,7 +247,7 @@ export default function IngredientsPage() {
           placeholder="Tất cả loại"
           style={{ width: 200 }}
           value={categoryId}
-          options={[...(categoryOptions ?? []), { value: 'none', label: `${DEFAULT_INGREDIENT_ICON} Chưa phân loại` }]}
+          options={[...(categoryOptions ?? []), { value: 'none', label: 'Chưa phân loại' }]}
           onChange={(v) => {
             setCategoryId(v);
             setPage(1);

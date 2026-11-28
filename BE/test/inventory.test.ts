@@ -103,7 +103,7 @@ describe('nguyên liệu và nhà cung cấp', () => {
 
 describe('loại nguyên liệu', () => {
   const newCategory = (body: Record<string, unknown> = {}, token = manager) =>
-    api().post('/ingredient-categories').set(bearer(token)).send({ name: 'Sữa', icon: '🥛', ...body });
+    api().post('/ingredient-categories').set(bearer(token)).send({ name: 'Sữa', ...body });
 
   it('Quản lý CRUD loại, trùng tên 409, Nhân viên chỉ xem', async () => {
     const created = await newCategory();
@@ -111,8 +111,8 @@ describe('loại nguyên liệu', () => {
     expect((await newCategory()).status).toBe(409);
     expect((await newCategory({ name: 'Trà' }, staff)).status).toBe(403);
 
-    const upd = await api().patch(`/ingredient-categories/${created.body.id}`).set(bearer(manager)).send({ icon: '🍼' });
-    expect(upd.body.icon).toBe('🍼');
+    const upd = await api().patch(`/ingredient-categories/${created.body.id}`).set(bearer(manager)).send({ name: 'Sữa bột' });
+    expect(upd.body.name).toBe('Sữa bột');
 
     const list = await api().get('/ingredient-categories').set(bearer(staff));
     expect(list.status).toBe(200);
@@ -126,7 +126,7 @@ describe('loại nguyên liệu', () => {
     expect((await newIngredient({ categoryId: 999999 })).status).toBe(400);
 
     const ing = await newIngredient({ name: 'Sữa tươi', categoryId: cat.id });
-    expect(ing.body.category).toEqual({ id: cat.id, name: 'Sữa', icon: '🥛' });
+    expect(ing.body.category).toEqual({ id: cat.id, name: 'Sữa' });
     await newIngredient({ name: 'Không loại' });
 
     const byCat = await api().get(`/ingredients?categoryId=${cat.id}`).set(bearer(staff));

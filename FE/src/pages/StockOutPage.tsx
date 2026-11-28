@@ -5,7 +5,6 @@ import type { TableProps } from 'antd';
 import { DeleteOutlined, PlusOutlined, StopOutlined } from '@ant-design/icons';
 import { getErrorMessage } from '../api/client';
 import {
-  DEFAULT_INGREDIENT_ICON,
   createStockOut,
   discardExpired,
   getLowStock,
@@ -132,7 +131,7 @@ export default function StockOutPage() {
   ];
 
   const itemColumns: TableProps<StockOutItem>['columns'] = [
-    { title: 'Nguyên liệu', render: (_, i) => `${i.ingredient.category?.icon ?? DEFAULT_INGREDIENT_ICON} ${i.ingredient.name}` },
+    { title: 'Nguyên liệu', render: (_, i) => `${i.ingredient.name}` },
     { title: 'Số lượng', align: 'right', render: (_, i) => `${fmtNum(i.quantity)} ${i.ingredient.unit}` },
     { title: 'Giá vốn', align: 'right', render: (_, i) => `${fmtUnitPrice(i.unitCost)}/${i.ingredient.unit}` },
     { title: 'Thành tiền', align: 'right', render: (_, i) => fmtMoney(i.quantity * i.unitCost) },
@@ -234,14 +233,14 @@ export default function StockOutPage() {
             {(fields, { add, remove }, { errors }) => (
               <>
                 {fields.map((field) => (
-                  <Flex key={field.key} gap={8} align="start">
-                    <Form.Item name={[field.name, 'ingredientId']} rules={[{ required: true, message: 'Chọn nguyên liệu' }]} style={{ flex: 1 }}>
+                  <Flex key={field.key} gap={8} align="start" wrap>
+                    <Form.Item name={[field.name, 'ingredientId']} rules={[{ required: true, message: 'Chọn nguyên liệu' }]} style={{ flex: 1, minWidth: 200 }}>
                       <Select
                         placeholder="Nguyên liệu"
                         showSearch={{ optionFilterProp: 'label' }}
                         options={ingredients?.items.map((i) => ({
                           value: i.id,
-                          label: `${i.category?.icon ?? DEFAULT_INGREDIENT_ICON} ${i.name} — dùng được ${fmtNum(i.usableQty)}/${fmtNum(i.quantity)} ${i.unit}`,
+                          label: `${i.name} — dùng được ${fmtNum(i.usableQty)}/${fmtNum(i.quantity)} ${i.unit}`,
                         }))}
                       />
                     </Form.Item>
@@ -279,12 +278,13 @@ export default function StockOutPage() {
               Toàn bộ lô đã hết hạn sẽ được trừ khỏi kho bằng một phiếu <b>Hủy</b> và tính vào hao hụt:
             </Typography.Paragraph>
             <Table
+              scroll={{ x: 'max-content' }}
               rowKey="id"
               size="small"
               pagination={false}
               dataSource={expired}
               columns={[
-                { title: 'Nguyên liệu', render: (_, i) => `${i.category?.icon ?? DEFAULT_INGREDIENT_ICON} ${i.name}` },
+                { title: 'Nguyên liệu', render: (_, i) => `${i.name}` },
                 { title: 'Lượng hủy', align: 'right', render: (_, i) => `${fmtNum(i.expiredQty)} ${i.unit}` },
                 { title: 'Giá trị', align: 'right', render: (_, i) => fmtMoney(i.expiredQty * i.avgCost) },
               ]}
@@ -314,7 +314,7 @@ export default function StockOutPage() {
                 <Descriptions.Item label="Phiếu liên quan">{detail.prepBatch?.code ?? detail.stockCount?.code}</Descriptions.Item>
               )}
             </Descriptions>
-            <Table<StockOutItem> rowKey="id" size="small" pagination={false} columns={itemColumns} dataSource={detail.items} />
+            <Table<StockOutItem> scroll={{ x: 'max-content' }} rowKey="id" size="small" pagination={false} columns={itemColumns} dataSource={detail.items} />
           </>
         )}
       </Drawer>

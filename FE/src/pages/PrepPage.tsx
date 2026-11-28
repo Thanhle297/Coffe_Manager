@@ -23,7 +23,6 @@ import { EditOutlined, FireOutlined, PlusOutlined } from '@ant-design/icons';
 import { getErrorMessage } from '../api/client';
 import {
   createPrepBatch,
-  DEFAULT_INGREDIENT_ICON,
   getPrepBatch,
   getPrepRecipe,
   listIngredients,
@@ -72,7 +71,6 @@ function PrepCard({ ing, onDone, onEdit }: { ing: Ingredient; onDone: () => void
       size="small"
       title={
         <span>
-          <span style={{ marginInlineEnd: 8 }}>{ing.category?.icon ?? DEFAULT_INGREDIENT_ICON}</span>
           {ing.name}
         </span>
       }
@@ -180,7 +178,7 @@ export default function PrepPage() {
   const columns: TableProps<PrepBatch>['columns'] = [
     { title: 'Mã phiếu', dataIndex: 'code', render: (v: string) => <Typography.Text strong>{v}</Typography.Text> },
     { title: 'Giờ làm', dataIndex: 'producedAt', render: (v: string) => fmtDateTime(v).slice(-5) },
-    { title: 'Bán thành phẩm', render: (_, b) => `${b.prepared.category?.icon ?? DEFAULT_INGREDIENT_ICON} ${b.prepared.name}` },
+    { title: 'Bán thành phẩm', render: (_, b) => `${b.prepared.name}` },
     { title: 'Số mẻ', dataIndex: 'batches', align: 'right', render: fmtNum },
     {
       title: 'Sản lượng',
@@ -271,7 +269,7 @@ export default function PrepPage() {
       >
         {detail && (
           <>
-            <Descriptions column={2} size="small" bordered style={{ marginBottom: 16 }}>
+            <Descriptions column={{ xs: 1, md: 2 }} size="small" bordered style={{ marginBottom: 16 }}>
               <Descriptions.Item label="Bán thành phẩm" span={2}>{detail.prepared.name}</Descriptions.Item>
               <Descriptions.Item label="Thời gian">{fmtDateTime(detail.producedAt)}</Descriptions.Item>
               <Descriptions.Item label="Hạn">{fmtDateTime(detail.expiresAt)}</Descriptions.Item>
@@ -286,7 +284,7 @@ export default function PrepPage() {
               <Descriptions.Item label="Phiếu xuất">{detail.stockOut?.code ?? '—'}</Descriptions.Item>
               <Descriptions.Item label="Ghi chú">{detail.note ?? '—'}</Descriptions.Item>
             </Descriptions>
-            <Table<StockOutItem> rowKey="id" size="small" pagination={false} columns={itemColumns} dataSource={detail.stockOut?.items} />
+            <Table<StockOutItem> scroll={{ x: 'max-content' }} rowKey="id" size="small" pagination={false} columns={itemColumns} dataSource={detail.stockOut?.items} />
           </>
         )}
       </Drawer>

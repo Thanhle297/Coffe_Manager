@@ -6,7 +6,6 @@ import { AuditOutlined } from '@ant-design/icons';
 import { getErrorMessage } from '../api/client';
 import {
   createStockCount,
-  DEFAULT_INGREDIENT_ICON,
   getStockCount,
   listIngredients,
   listStockCounts,
@@ -98,7 +97,7 @@ function CountSheet({ onDone }: { onDone: () => void }) {
   };
 
   const columns: TableProps<Ingredient>['columns'] = [
-    { title: 'Nguyên liệu', render: (_, i) => `${i.category?.icon ?? DEFAULT_INGREDIENT_ICON} ${i.name}` },
+    { title: 'Nguyên liệu', render: (_, i) => `${i.name}` },
     { title: 'Đơn vị', dataIndex: 'unit', width: 80 },
     {
       title: 'Tồn sổ sách',
@@ -247,7 +246,7 @@ export default function StockCountPage() {
   ];
 
   const itemColumns: TableProps<StockCountItem>['columns'] = [
-    { title: 'Nguyên liệu', render: (_, i) => `${i.ingredient.category?.icon ?? DEFAULT_INGREDIENT_ICON} ${i.ingredient.name}` },
+    { title: 'Nguyên liệu', render: (_, i) => `${i.ingredient.name}` },
     { title: 'Sổ sách', align: 'right', render: (_, i) => fmtNum(i.systemQty) },
     { title: 'Thực tế', align: 'right', render: (_, i) => fmtNum(i.actualQty) },
     { title: 'Chênh lệch', align: 'right', render: (_, i) => <b style={{ color: diffColor(i.diff) }}>{`${signed(i.diff)} ${i.ingredient.unit}`}</b> },
@@ -301,7 +300,7 @@ export default function StockCountPage() {
       >
         {detail && (
           <>
-            <Descriptions column={2} size="small" bordered style={{ marginBottom: 16 }}>
+            <Descriptions column={{ xs: 1, md: 2 }} size="small" bordered style={{ marginBottom: 16 }}>
               <Descriptions.Item label="Thời gian">{fmtDateTime(detail.createdAt)}</Descriptions.Item>
               <Descriptions.Item label="Người lập">{detail.createdBy.fullName}</Descriptions.Item>
               <Descriptions.Item label="Tăng">{signedMoney(detail.increaseValue)}</Descriptions.Item>
@@ -309,7 +308,7 @@ export default function StockCountPage() {
               <Descriptions.Item label="Phiếu điều chỉnh">{detail.stockOut?.code ?? '—'}</Descriptions.Item>
               <Descriptions.Item label="Ghi chú">{detail.note ?? '—'}</Descriptions.Item>
             </Descriptions>
-            <Table<StockCountItem> rowKey="id" size="small" pagination={false} columns={itemColumns} dataSource={detail.items} />
+            <Table<StockCountItem> scroll={{ x: 'max-content' }} rowKey="id" size="small" pagination={false} columns={itemColumns} dataSource={detail.items} />
           </>
         )}
       </Drawer>

@@ -22,7 +22,7 @@ type Decimal = Prisma.Decimal;
 const MAX_INT = 2_000_000_000;
 const creator = { select: { id: true, fullName: true } } as const;
 const ingredientBrief = {
-  select: { id: true, name: true, unit: true, type: true, category: { select: { icon: true } } },
+  select: { id: true, name: true, unit: true, type: true },
 } as const;
 
 export const rangeWhere = (from?: string, to?: string) =>

@@ -27,7 +27,7 @@ export type LowStockReason = 'LOW' | 'EXPIRING' | 'EXPIRED';
 export type LotStatus = 'OK' | 'EXPIRING' | 'EXPIRED';
 
 const include = {
-  category: { select: { id: true, name: true, icon: true } },
+  category: { select: { id: true, name: true } },
   // Để FE quy đổi tồn kho sang quy cách (ví dụ 23.400 ml = 1 thùng + 11 hộp + 400 ml).
   purchaseUnits: { where: { isActive: true }, orderBy: { factor: 'desc' }, select: { id: true, name: true, factor: true } },
 } satisfies Prisma.IngredientInclude;
