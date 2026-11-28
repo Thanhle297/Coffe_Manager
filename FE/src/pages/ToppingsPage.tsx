@@ -192,6 +192,7 @@ export default function ToppingsPage() {
       }
     >
       <Table<Topping>
+        scroll={{ x: 'max-content' }}
         rowKey="id"
         columns={columns}
         dataSource={data}

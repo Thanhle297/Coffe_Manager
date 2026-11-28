@@ -192,8 +192,8 @@ export default function DrinkModal({ open, drinkId, readOnly, showCost, onClose,
   };
 
   const infoTab = (
-    <Flex gap={16} align="start">
-      <div style={{ width: 180 }}>
+    <Flex gap={16} align="start" wrap>
+      <div style={{ width: 180, maxWidth: '100%' }}>
         {preview ? (
           <Image src={preview} width={180} height={180} style={{ objectFit: 'cover', borderRadius: 8 }} />
         ) : (
@@ -219,7 +219,7 @@ export default function DrinkModal({ open, drinkId, readOnly, showCost, onClose,
           </Upload>
         )}
       </div>
-      <div style={{ flex: 1 }}>
+      <div style={{ flex: '1 1 260px', minWidth: 0 }}>
         <Form.Item label="Tên đồ uống" name="name" rules={[{ required: true, whitespace: true, message: 'Nhập tên đồ uống' }]}>
           <Input maxLength={100} />
         </Form.Item>

@@ -107,7 +107,7 @@ export default function DrinkCategoriesPage() {
         )
       }
     >
-      <Table<DrinkCategory> rowKey="id" columns={columns} dataSource={data} loading={isLoading} pagination={false} />
+      <Table<DrinkCategory> scroll={{ x: 'max-content' }} rowKey="id" columns={columns} dataSource={data} loading={isLoading} pagination={false} />
 
       <Modal
         title={editing === 'new' ? 'Thêm danh mục' : 'Sửa danh mục'}

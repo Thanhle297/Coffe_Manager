@@ -106,7 +106,7 @@ export default function AttendancePage() {
     ...days.map((d) => ({
       key: ymd(d),
       title: (
-        <span style={{ color: d.isSame(dayjs(), 'day') ? '#1677ff' : undefined }}>
+        <span style={{ color: d.isSame(dayjs(), 'day') ? 'var(--c-tile)' : undefined }}>
           {WEEKDAYS[d.day()]} {d.format('DD/MM')}
         </span>
       ),

@@ -55,6 +55,7 @@ export default function PayrollPage() {
       }
     >
       <Table
+        scroll={{ x: 'max-content' }}
         rowKey="id"
         loading={isLoading}
         columns={columns}
@@ -87,6 +88,7 @@ export default function PayrollPage() {
         destroyOnHidden
       >
         <Table
+          scroll={{ x: 'max-content' }}
           rowKey="id"
           size="small"
           loading={detailLoading}

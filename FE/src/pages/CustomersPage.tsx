@@ -371,6 +371,7 @@ function CustomerDrawer({
                       </Button>
                     )}
                     <Table<PointLog>
+                      scroll={{ x: 'max-content' }}
                       rowKey="id"
                       size="small"
                       columns={logColumns}

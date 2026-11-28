@@ -63,7 +63,7 @@ export default function DrinksTab({ range }: { range: Range }) {
       </Card>
 
       <Card size="small" title="Chi tiết theo đồ uống và size" extra={<CsvButton onClick={exportCsv} disabled={!data.items.length} />}>
-        <Table
+        <Table scroll={{ x: 'max-content' }}
           size="small"
           rowKey={(r) => r.sizeId}
           dataSource={data.items}
@@ -86,7 +86,7 @@ export default function DrinksTab({ range }: { range: Range }) {
       </Card>
 
       <Card size="small" title="Topping">
-        <Table
+        <Table scroll={{ x: 'max-content' }}
           size="small"
           rowKey="toppingId"
           dataSource={data.toppings}

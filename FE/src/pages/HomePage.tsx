@@ -13,12 +13,12 @@ import {
   ExportOutlined,
   ImportOutlined,
   InboxOutlined,
-  KeyOutlined,
   ShoppingCartOutlined,
   TeamOutlined,
+  TableOutlined,
   UserSwitchOutlined,
 } from '@ant-design/icons';
-import { roleLabel, type Role } from '../api/auth';
+import type { Role } from '../api/auth';
 import { listCustomers } from '../api/customers';
 import {
   getLowStock,
@@ -36,19 +36,20 @@ import './dashboard.css';
 interface Shortcut {
   title: string;
   icon: React.ReactNode;
-  path?: string; // chưa có path = chưa triển khai
+  path: string;
   roles?: Role[];
 }
 
 const shortcuts: Shortcut[] = [
+  { title: 'Sơ đồ bàn', icon: <TableOutlined />, path: '/tables' },
   { title: 'Nhập kho', icon: <ImportOutlined />, path: '/stock-in' },
   { title: 'Xuất kho', icon: <ExportOutlined />, path: '/stock-out' },
   { title: 'Nguyên liệu', icon: <InboxOutlined />, path: '/ingredients' },
   { title: 'Khách hàng', icon: <ContactsOutlined />, path: '/customers' },
   { title: 'Tài khoản', icon: <TeamOutlined />, path: '/accounts', roles: ['MANAGER'] },
-  { title: 'Đơn hàng', icon: <ShoppingCartOutlined /> },
-  { title: 'Đồ uống', icon: <CoffeeOutlined /> },
-  { title: 'Nhân viên', icon: <UserSwitchOutlined />, roles: ['MANAGER'] },
+  { title: 'Hóa đơn', icon: <ShoppingCartOutlined />, path: '/orders' },
+  { title: 'Đồ uống', icon: <CoffeeOutlined />, path: '/drinks' },
+  { title: 'Nhân viên', icon: <UserSwitchOutlined />, path: '/employees', roles: ['MANAGER'] },
   { title: 'Báo cáo', icon: <BarChartOutlined />, path: '/reports', roles: ['MANAGER'] },
 ];
 
@@ -59,10 +60,10 @@ const reasonTag: Record<LowStockReason, { text: string; color: string }> = {
 };
 
 function getGreeting(hour: number) {
-  if (hour < 11) return { text: 'Chào buổi sáng', shift: 'SÁNG' };
-  if (hour < 14) return { text: 'Chào buổi trưa', shift: 'TRƯA' };
-  if (hour < 18) return { text: 'Chào buổi chiều', shift: 'CHIỀU' };
-  return { text: 'Chào buổi tối', shift: 'TỐI' };
+  if (hour < 11) return 'Chào buổi sáng';
+  if (hour < 14) return 'Chào buổi trưa';
+  if (hour < 18) return 'Chào buổi chiều';
+  return 'Chào buổi tối';
 }
 
 const WEEKDAY = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
@@ -178,33 +179,12 @@ export default function HomePage() {
 
   return (
     <div className="dash">
-      <section className="dash-banner">
-        <div>
-          <span className="dash-date">{today}</span>
-          <h1>
-            {greeting.text}, <em>{user.fullName}</em>
-          </h1>
-          <p>Tổng quan hoạt động cửa hàng hôm nay.</p>
-        </div>
-        <aside className="dash-ticket">
-          <b>PHIẾU CA LÀM</b>
-          <div className="dash-ticket-row">
-            <span>Nhân viên</span>
-            <strong>@{user.username}</strong>
-          </div>
-          <div className="dash-ticket-row">
-            <span>Vai trò</span>
-            <strong>{roleLabel[user.role]}</strong>
-          </div>
-          <div className="dash-ticket-row">
-            <span>Ca</span>
-            <strong>{greeting.shift}</strong>
-          </div>
-          <button type="button" className="dash-ticket-btn" onClick={() => navigate('/change-password')}>
-            <KeyOutlined /> Đổi mật khẩu
-          </button>
-        </aside>
-      </section>
+      <header className="dash-head">
+        <h1>
+          {greeting}, {user.fullName}
+        </h1>
+        <p>{today}</p>
+      </header>
 
       <div className="dash-stats">
         <Stat
@@ -292,7 +272,7 @@ export default function HomePage() {
                 <li key={i.id}>
                   <span className="dash-list-main">
                     <b>
-                      {i.category?.icon ?? '📦'} {i.name}
+                      {i.name}
                     </b>
                     <small>
                       Còn {fmtNum(i.quantity)} {i.unit}
@@ -374,27 +354,14 @@ export default function HomePage() {
         </Panel>
       </div>
 
-      <h2 className="dash-section">
-        <span>Lối tắt</span>
-        <small>Mục chưa có liên kết đang được phát triển</small>
-      </h2>
+      <h2 className="dash-section">Lối tắt</h2>
       <div className="dash-shortcuts">
-        {visible.map((s) => {
-          const ready = Boolean(s.path);
-          return (
-            <button
-              key={s.title}
-              type="button"
-              className={`dash-shortcut${ready ? '' : ' is-soon'}`}
-              aria-disabled={!ready}
-              onClick={() => s.path && navigate(s.path)}
-            >
-              <span className="dash-shortcut-icon">{s.icon}</span>
-              <span>{s.title}</span>
-              {!ready && <small>Sắp ra mắt</small>}
-            </button>
-          );
-        })}
+        {visible.map((s) => (
+          <button key={s.title} type="button" className="dash-shortcut" onClick={() => navigate(s.path)}>
+            <span className="dash-shortcut-icon">{s.icon}</span>
+            <span>{s.title}</span>
+          </button>
+        ))}
       </div>
     </div>
   );

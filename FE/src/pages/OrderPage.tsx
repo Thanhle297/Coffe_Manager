@@ -6,10 +6,10 @@ import {
   Button,
   Card,
   Col,
+  ConfigProvider,
   Divider,
   Empty,
   Flex,
-  InputNumber,
   Popconfirm,
   Result,
   Row,
@@ -18,7 +18,7 @@ import {
   Tag,
   Typography,
 } from 'antd';
-import { ArrowLeftOutlined, DeleteOutlined, PrinterOutlined, UserAddOutlined } from '@ant-design/icons';
+import { ArrowLeftOutlined, DeleteOutlined, MinusOutlined, PlusOutlined, PrinterOutlined, UserAddOutlined } from '@ant-design/icons';
 import { getErrorMessage } from '../api/client';
 import { listCustomers } from '../api/customers';
 import type { MenuDrink } from '../api/drinks';
@@ -163,7 +163,7 @@ export default function OrderPage() {
           </Card>
         </Col>
         <Col xs={24} lg={9}>
-          <Card size="small" title={`Đơn hàng (${order.itemCount} ly)`} style={{ position: 'sticky', top: 16 }}>
+          <Card size="small" title={`Đơn hàng (${order.itemCount} ly)`} style={{ position: 'sticky', top: 80 }}>
             <Flex vertical gap={12}>
               <Flex gap={8}>
               <Select
@@ -211,7 +211,7 @@ export default function OrderPage() {
                 ) : (
                   <Flex vertical gap={10}>
                     {order.items.map((i) => (
-                      <div key={i.id} style={{ borderBottom: `1px solid ${colors.foam}`, paddingBottom: 8 }}>
+                      <div key={i.id} style={{ borderBottom: `1px dashed ${colors.latte}`, paddingBottom: 10 }}>
                         <Flex justify="space-between" gap={8}>
                           <Typography.Text strong>
                             {i.drinkName}
@@ -242,21 +242,26 @@ export default function OrderPage() {
                             {fmtMoney(i.unitPrice)} / ly
                           </Typography.Text>
                           <Flex gap={6} align="center">
-                            <InputNumber
-                              size="small"
-                              min={1}
-                              max={999}
-                              precision={0}
-                              value={i.quantity}
-                              onChange={(v) => v && v !== i.quantity && qtyMutation.mutate({ itemId: i.id, quantity: v })}
-                              style={{ width: 70 }}
+                            <Button
+                              icon={<MinusOutlined />}
+                              aria-label={`Giảm số lượng ${i.drinkName}`}
+                              disabled={i.quantity <= 1}
+                              onClick={() => qtyMutation.mutate({ itemId: i.id, quantity: i.quantity - 1 })}
+                            />
+                            <Typography.Text strong style={{ minWidth: 28, textAlign: 'center' }}>
+                              {i.quantity}
+                            </Typography.Text>
+                            <Button
+                              icon={<PlusOutlined />}
+                              aria-label={`Tăng số lượng ${i.drinkName}`}
+                              disabled={i.quantity >= 999}
+                              onClick={() => qtyMutation.mutate({ itemId: i.id, quantity: i.quantity + 1 })}
                             />
                             <Button
-                              size="small"
                               danger
                               type="text"
                               icon={<DeleteOutlined />}
-                              aria-label="Xóa món"
+                              aria-label={`Xóa ${i.drinkName}`}
                               onClick={() => removeMutation.mutate(i.id)}
                             />
                           </Flex>
@@ -283,7 +288,7 @@ export default function OrderPage() {
               <Divider style={{ margin: 0 }} />
               <Flex justify="space-between" align="center">
                 <Typography.Text>Tạm tính</Typography.Text>
-                <Typography.Text strong style={{ fontSize: 20, color: colors.brown }}>
+                <Typography.Text strong style={{ fontSize: 26, color: colors.espresso }}>
                   {fmtMoney(order.subtotal)}
                 </Typography.Text>
               </Flex>
@@ -296,19 +301,21 @@ export default function OrderPage() {
                   cancelText="Không"
                   onConfirm={() => cancelMutation.mutate()}
                 >
-                  <Button danger loading={cancelMutation.isPending}>
+                  <Button danger size="large" style={{ height: 52 }} loading={cancelMutation.isPending}>
                     Hủy đơn
                   </Button>
                 </Popconfirm>
-                <Button
-                  type="primary"
-                  size="large"
-                  style={{ flex: 1 }}
-                  disabled={order.items.length === 0 || busy}
-                  onClick={() => setPaying(true)}
-                >
-                  Thanh toán
-                </Button>
+                <ConfigProvider theme={{ token: { colorPrimary: colors.tile } }}>
+                  <Button
+                    type="primary"
+                    size="large"
+                    style={{ flex: 1, height: 52, fontSize: 16, fontWeight: 600 }}
+                    disabled={order.items.length === 0 || busy}
+                    onClick={() => setPaying(true)}
+                  >
+                    Thanh toán
+                  </Button>
+                </ConfigProvider>
               </Flex>
             </Flex>
           </Card>

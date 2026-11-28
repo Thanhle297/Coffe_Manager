@@ -105,7 +105,7 @@ function LevelView() {
       <Row gutter={[16, 16]}>
         <Col xs={24} lg={16}>
           <Card size="small" title="Tồn kho hiện tại" extra={<CsvButton onClick={exportCsv} disabled={!data.items.length} />}>
-            <Table
+            <Table scroll={{ x: 'max-content' }}
               size="small"
               rowKey="ingredientId"
               dataSource={data.items}
@@ -130,7 +130,7 @@ function LevelView() {
         <Col xs={24} lg={8}>
           <Flex vertical gap={16}>
             <Card size="small" title="Giá trị theo loại">
-              <Table
+              <Table scroll={{ x: 'max-content' }}
                 size="small"
                 rowKey="name"
                 pagination={false}
@@ -142,7 +142,7 @@ function LevelView() {
               />
             </Card>
             <Card size="small" title="Lô sắp hết hạn (3 ngày)">
-              <Table
+              <Table scroll={{ x: 'max-content' }}
                 size="small"
                 rowKey="lotId"
                 pagination={false}

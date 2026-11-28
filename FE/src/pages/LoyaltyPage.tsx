@@ -118,7 +118,7 @@ function CustomerTypesTab() {
           Thêm loại
         </Button>
       </Flex>
-      <Table<CustomerType> rowKey="id" columns={columns} dataSource={data} loading={isLoading} pagination={false} />
+      <Table<CustomerType> scroll={{ x: 'max-content' }} rowKey="id" columns={columns} dataSource={data} loading={isLoading} pagination={false} />
       <Modal
         title={editing === 'new' ? 'Thêm loại khách hàng' : 'Sửa loại khách hàng'}
         open={editing !== null}

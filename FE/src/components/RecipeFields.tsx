@@ -52,7 +52,7 @@ export default function RecipeFields({ name, ingredients, max, fullPath, showCos
           {fields.map((f) => {
             const ing = byId.get(lines?.[f.name]?.ingredientId ?? 0);
             return (
-              <Flex key={f.key} gap={8} align="baseline" style={{ marginTop: 8 }}>
+              <Flex key={f.key} gap={8} align="baseline" wrap style={{ marginTop: 8 }}>
                 <Form.Item
                   name={[f.name, 'ingredientId']}
                   rules={[
@@ -63,7 +63,7 @@ export default function RecipeFields({ name, ingredients, max, fullPath, showCos
                       },
                     },
                   ]}
-                  style={{ flex: 1, marginBottom: 0 }}
+                  style={{ flex: 1, minWidth: 180, marginBottom: 0 }}
                 >
                   <Select
                     showSearch={{ optionFilterProp: 'label' }}

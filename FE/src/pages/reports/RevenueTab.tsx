@@ -71,7 +71,7 @@ export default function RevenueTab({ range }: { range: Range }) {
         </Col>
         <Col xs={24} md={14}>
           <Card size="small" title="Theo danh mục đồ uống">
-            <Table
+            <Table scroll={{ x: 'max-content' }}
               size="small"
               rowKey={(r) => r.categoryId ?? 0}
               pagination={false}
@@ -90,7 +90,7 @@ export default function RevenueTab({ range }: { range: Range }) {
       </Row>
 
       <Card size="small" title="Chi tiết theo kỳ" extra={<CsvButton onClick={exportCsv} />}>
-        <Table
+        <Table scroll={{ x: 'max-content' }}
           size="small"
           rowKey="period"
           dataSource={data.series}

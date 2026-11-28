@@ -113,6 +113,7 @@ export default function EmployeesPage() {
     { title: 'Mã', dataIndex: 'code', width: 90 },
     {
       title: 'Họ tên',
+      width: 200,
       render: (_, e) => (
         <span>
           <Typography.Text strong>{e.fullName}</Typography.Text>
@@ -160,7 +161,7 @@ export default function EmployeesPage() {
     <Card
       title="Nhân viên"
       extra={
-        <Flex gap={8}>
+        <Flex gap={8} wrap>
           <Input.Search
             allowClear
             placeholder="Tên, mã, số điện thoại"
@@ -188,6 +189,7 @@ export default function EmployeesPage() {
       }
     >
       <Table
+        scroll={{ x: 'max-content' }}
         rowKey="id"
         loading={isLoading}
         columns={columns}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Alert, App as AntdApp, Button, Descriptions, Flex, InputNumber, Modal, Radio, Spin, Typography } from 'antd';
+import { Alert, App as AntdApp, Button, ConfigProvider, Descriptions, Flex, InputNumber, Modal, Radio, Spin, Typography } from 'antd';
 import { getErrorMessage } from '../api/client';
 import { payOrder, previewOrder, type Order, type PaymentMethod } from '../api/orders';
 import { colors } from '../theme';
@@ -69,15 +69,18 @@ export default function PayModal({ order, open, onClose, onPaid }: Props) {
       width={520}
       footer={
         <Flex justify="end" gap={8}>
-          <Button onClick={onClose}>Hủy</Button>
-          <Button
-            type="primary"
-            loading={payMutation.isPending}
-            disabled={!p || shortage || preview.isError || points !== debounced}
-            onClick={() => payMutation.mutate()}
-          >
-            Xác nhận thanh toán {p ? fmtMoney(p.total) : ''}
-          </Button>
+          <Button size="large" onClick={onClose}>Hủy</Button>
+          <ConfigProvider theme={{ token: { colorPrimary: colors.tile } }}>
+            <Button
+              type="primary"
+              size="large"
+              loading={payMutation.isPending}
+              disabled={!p || shortage || preview.isError || points !== debounced}
+              onClick={() => payMutation.mutate()}
+            >
+              Xác nhận thanh toán {p ? fmtMoney(p.total) : ''}
+            </Button>
+          </ConfigProvider>
         </Flex>
       }
     >
@@ -131,7 +134,7 @@ export default function PayModal({ order, open, onClose, onPaid }: Props) {
                 </Descriptions.Item>
               )}
               <Descriptions.Item label="Tổng thanh toán">
-                <Typography.Text strong style={{ fontSize: 18, color: colors.brown }}>
+                <Typography.Text strong style={{ fontSize: 28, color: colors.espresso }}>
                   {fmtMoney(p.total)}
                 </Typography.Text>
               </Descriptions.Item>
@@ -143,6 +146,7 @@ export default function PayModal({ order, open, onClose, onPaid }: Props) {
             onChange={(e) => setMethod(e.target.value)}
             optionType="button"
             buttonStyle="solid"
+            size="large"
             options={[
               { value: 'CASH', label: 'Tiền mặt' },
               { value: 'TRANSFER', label: 'Chuyển khoản' },
@@ -160,8 +164,15 @@ export default function PayModal({ order, open, onClose, onPaid }: Props) {
                 parser={(v) => Number((v ?? '').replace(/\D/g, ''))}
                 style={{ width: 160 }}
               />
+              <Flex gap={6} wrap>
+                {[...new Set([p.total, ...[50_000, 100_000, 200_000, 500_000].filter((v) => v >= p.total)].slice(0, 4))].map((v) => (
+                  <Button key={v} onClick={() => setGiven(v)}>
+                    {v === p.total ? 'Vừa đủ' : fmtMoney(v)}
+                  </Button>
+                ))}
+              </Flex>
               {change != null && (
-                <Typography.Text type={change < 0 ? 'danger' : undefined}>
+                <Typography.Text strong style={{ fontSize: 16 }} type={change < 0 ? 'danger' : undefined}>
                   {change < 0 ? `Thiếu ${fmtMoney(-change)}` : `Tiền thối ${fmtMoney(change)}`}
                 </Typography.Text>
               )}

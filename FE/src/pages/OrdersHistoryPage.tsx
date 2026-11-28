@@ -147,6 +147,7 @@ export default function OrdersHistoryPage() {
       </Flex>
       <Card size="small">
         <Table
+          scroll={{ x: 'max-content' }}
           rowKey="id"
           size="middle"
           loading={isLoading}

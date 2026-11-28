@@ -102,7 +102,7 @@ export default function ShiftsPage() {
         </Button>
       }
     >
-      <Table rowKey="id" loading={isLoading} columns={columns} dataSource={data} pagination={false} />
+      <Table scroll={{ x: 'max-content' }} rowKey="id" loading={isLoading} columns={columns} dataSource={data} pagination={false} />
       <Modal
         title={editing === 'new' ? 'Thêm ca' : 'Sửa ca'}
         open={editing !== null}

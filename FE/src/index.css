@@ -6,9 +6,104 @@ body,
 }
 
 body {
-  background: #faf6f1;
-  color: #3e2a1e;
+  background: var(--c-cream, #f6f2ec);
+  color: var(--c-espresso, #2a1b12);
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Bảng không có scroll riêng: cuộn ngang trên màn hình hẹp thay vì bóp cột */
+@media (max-width: 991px) {
+  .ant-table-content {
+    overflow-x: auto;
+  }
+  .ant-table-content > table {
+    min-width: 640px;
+  }
+}
+
+/* Ô nhập có width cố định không được rộng hơn khung chứa */
+.ant-input-search,
+.ant-input-affix-wrapper,
+.ant-select,
+.ant-picker,
+.ant-input-number {
+  max-width: 100%;
+}
+.ant-drawer-content-wrapper {
+  max-width: 100vw;
+}
+
+@media (max-width: 767px) {
+  /* Thanh lọc (Flex wrap): ô tìm kiếm / chọn / ngày chiếm trọn hàng */
+  .ant-flex-wrap-wrap > .ant-input-search,
+  .ant-flex-wrap-wrap > .ant-input-affix-wrapper,
+  .ant-flex-wrap-wrap > .ant-select,
+  .ant-flex-wrap-wrap > .ant-picker {
+    flex: 1 1 100%;
+    width: 100% !important;
+  }
+
+  /* Tiêu đề thẻ + nút/bộ lọc ở extra: cho xuống dòng */
+  .ant-card-head-wrapper {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ant-card-head-title {
+    flex: 1 1 auto;
+  }
+  .ant-card-extra {
+    max-width: 100%;
+    margin-inline-start: auto;
+  }
+  .ant-card-extra .ant-picker-range {
+    width: 100%;
+  }
+
+  /* Thẻ thống kê (Flex wrap) chiếm trọn hàng */
+  .ant-flex-wrap-wrap > .ant-card {
+    flex: 1 1 100%;
+    min-width: 0 !important;
+  }
+
+  /* Dòng tiêu đề cột của form nhiều dòng sẽ lệch khi các ô xuống dòng; ô đã có placeholder */
+  .line-head {
+    display: none !important;
+  }
+
+  .ant-modal {
+    margin-block: 8px;
+  }
+  .ant-modal .ant-modal-body {
+    max-height: calc(100vh - 170px);
+    overflow-y: auto;
+  }
+  .ant-modal-footer .ant-btn {
+    min-height: 40px;
+  }
+  .ant-pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* Vùng chạm đủ lớn cho màn hình cảm ứng (POS) */
+@media (pointer: coarse) {
+  .ant-btn,
+  .ant-input,
+  .ant-select-selector,
+  .ant-input-number {
+    min-height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 /* In hóa đơn khổ 80mm: chỉ hiện vùng .receipt-print */
