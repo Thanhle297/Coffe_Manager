@@ -364,9 +364,11 @@ model DrinkCategory {
   drinks    Drink[]
 }
 
+/// Tên chỉ duy nhất trong các món đang dùng: partial unique index `Drink_name_active_key` (migration SQL),
+/// để món đã gỡ (isActive=false) không chặn việc thêm lại cùng tên.
 model Drink {
   id          Int            @id @default(autoincrement())
-  name        String         @unique
+  name        String
   categoryId  Int?
   category    DrinkCategory? @relation(fields: [categoryId], references: [id])
   imageUrl    String?
