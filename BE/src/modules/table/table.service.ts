@@ -8,6 +8,7 @@ const NAME_TAKEN = 'Tên bàn đã tồn tại';
 const HAS_OPEN_ORDER = 'Bàn đang có đơn chưa thanh toán';
 
 const openOrderInclude = {
+  area: { select: { id: true, name: true } },
   orders: {
     where: { status: OrderStatus.OPEN },
     select: {
@@ -51,9 +52,9 @@ export async function listTables(query: ListTablesQuery) {
   const tables = await prisma.diningTable.findMany({
     where: {
       ...(query.includeInactive ? {} : { isActive: true }),
-      ...(query.floor ? { floor: query.floor } : {}),
+      ...(query.areaId ? { areaId: query.areaId } : {}),
     },
-    orderBy: [{ floor: 'asc' }, { sortOrder: 'asc' }, { name: 'asc' }],
+    orderBy: [{ area: { sortOrder: 'asc' } }, { areaId: 'asc' }, { sortOrder: 'asc' }, { name: 'asc' }],
     include: openOrderInclude,
   });
   return tables.map(tableDto);
@@ -63,7 +64,13 @@ export async function getTable(id: number) {
   return tableDto(await getOrThrow(id));
 }
 
+async function assertAreaExists(areaId: number | null | undefined) {
+  if (areaId == null) return;
+  if (!(await prisma.area.findUnique({ where: { id: areaId }, select: { id: true } }))) throw new AppError(400, 'Khu vực không tồn tại');
+}
+
 export async function createTable(input: CreateTableInput) {
+  await assertAreaExists(input.areaId);
   try {
     const t = await prisma.diningTable.create({ data: input });
     return getTable(t.id);
@@ -76,6 +83,7 @@ export async function createTable(input: CreateTableInput) {
 export async function updateTable(id: number, input: UpdateTableInput) {
   const table = await getOrThrow(id);
   if (input.isActive === false && table.orders.length > 0) throw new AppError(409, HAS_OPEN_ORDER);
+  await assertAreaExists(input.areaId);
   try {
     await prisma.diningTable.update({
       where: { id },

@@ -238,11 +238,15 @@ async function seedDrinks() {
 
 /** Bàn mẫu: Bàn 1..10. */
 async function seedTables() {
+  const areas = [];
+  for (const [i, name] of ['Tầng 1', 'Tầng 2'].entries()) {
+    areas.push(await prisma.area.upsert({ where: { name }, update: {}, create: { name, sortOrder: i + 1 } }));
+  }
   for (let i = 1; i <= 10; i++) {
     await prisma.diningTable.upsert({
       where: { name: `Bàn ${i}` },
       update: {},
-      create: { name: `Bàn ${i}`, floor: i <= 6 ? 1 : 2, seats: i <= 6 ? 4 : 2, sortOrder: i },
+      create: { name: `Bàn ${i}`, areaId: areas[i <= 6 ? 0 : 1].id, seats: i <= 6 ? 4 : 2, sortOrder: i },
     });
   }
   console.log('Đã có 10 bàn mẫu.');

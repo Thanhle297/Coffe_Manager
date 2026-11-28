@@ -15,17 +15,13 @@ const seats = z
   .max(100, 'Số ghế tối đa 100')
   .nullable();
 
-const floor = z
-  .number({ error: 'Tầng không hợp lệ' })
-  .int('Tầng không hợp lệ')
-  .min(1, 'Tầng phải từ 1 trở lên')
-  .max(50, 'Tầng tối đa 50');
+const areaId = z.number({ error: 'Khu vực không hợp lệ' }).int('Khu vực không hợp lệ').min(1, 'Khu vực không hợp lệ').nullable();
 
 const sortOrder = z.number({ error: 'Thứ tự không hợp lệ' }).int('Thứ tự không hợp lệ').min(0).max(100_000);
 
 export const createTableSchema = z.object({
   name,
-  floor: floor.optional(),
+  areaId: areaId.optional(),
   seats: seats.optional(),
   sortOrder: sortOrder.optional(),
 });
@@ -33,7 +29,7 @@ export const createTableSchema = z.object({
 export const updateTableSchema = z
   .object({
     name: name.optional(),
-    floor: floor.optional(),
+    areaId: areaId.optional(),
     seats: seats.optional(),
     sortOrder: sortOrder.optional(),
     isActive: z.boolean({ error: 'Trạng thái không hợp lệ' }).optional(),
@@ -49,7 +45,7 @@ export const tableIdParamSchema = idParamSchema('bàn');
 
 export const listTablesQuerySchema = z.object({
   includeInactive: boolQuery.optional(),
-  floor: z.coerce.number({ error: 'Tầng không hợp lệ' }).int().min(1).optional(),
+  areaId: z.coerce.number({ error: 'Khu vực không hợp lệ' }).int().min(1).optional(),
 });
 
 export type CreateTableInput = z.infer<typeof createTableSchema>;

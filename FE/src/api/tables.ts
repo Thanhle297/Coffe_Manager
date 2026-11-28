@@ -11,7 +11,8 @@ export const tableStatusLabel: Record<TableStatus, string> = {
 export interface DiningTable {
   id: number;
   name: string;
-  floor: number;
+  areaId: number | null;
+  area: { id: number; name: string } | null;
   seats: number | null;
   status: TableStatus;
   sortOrder: number;
@@ -28,15 +29,23 @@ export interface DiningTable {
 
 export interface TableInput {
   name: string;
-  floor?: number;
+  areaId?: number | null;
   seats?: number | null;
   sortOrder?: number;
 }
 
-export const floorLabel = (floor: number) => `Tầng ${floor}`;
+export const UNASSIGNED_AREA = 'Chưa phân khu';
 
-/** Các tầng đang có bàn, tăng dần. */
-export const floorsOf = (tables: { floor: number }[]) => [...new Set(tables.map((t) => t.floor))].sort((a, b) => a - b);
+/** Gom bàn theo khu vực, giữ thứ tự bàn server trả về (khu vực theo thứ tự, "chưa phân khu" ở cuối). */
+export const groupByArea = (tables: DiningTable[]) => {
+  const groups: { key: number | null; name: string; tables: DiningTable[] }[] = [];
+  for (const t of tables) {
+    let g = groups.find((x) => x.key === t.areaId);
+    if (!g) groups.push((g = { key: t.areaId, name: t.area?.name ?? UNASSIGNED_AREA, tables: [] }));
+    g.tables.push(t);
+  }
+  return groups;
+};
 
 export const listTables = (includeInactive = false) =>
   api

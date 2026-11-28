@@ -464,11 +464,22 @@ enum PaymentMethod {
   TRANSFER
 }
 
+/// Khu vực đặt bàn: tầng 1, sân trước, sân sau, vườn hoa, ban công...
+model Area {
+  id        Int           @id @default(autoincrement())
+  name      String        @unique
+  sortOrder Int           @default(0)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  tables    DiningTable[]
+}
+
 model DiningTable {
   id        Int         @id @default(autoincrement())
   name      String      @unique
-  /// Tầng đặt bàn (1 = tầng trệt/tầng 1)
-  floor     Int         @default(1)
+  /// Null = chưa phân khu
+  areaId    Int?
+  area      Area?       @relation(fields: [areaId], references: [id])
   seats     Int?
   status    TableStatus @default(AVAILABLE)
   sortOrder Int         @default(0)
@@ -477,7 +488,7 @@ model DiningTable {
   updatedAt DateTime    @updatedAt
   orders    Order[]
 
-  @@index([floor])
+  @@index([areaId])
 }
 
 /// Một bàn chỉ có một đơn OPEN: partial unique index `one_open_order_per_table` (migration SQL).
